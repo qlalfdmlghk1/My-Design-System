@@ -1,0 +1,363 @@
+.select {
+  position: relative;
+  display: inline-block;
+
+  // ─── Label ─────────────────────────────────────────────
+  &__label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: $font-weights-500;
+    color: $colors-gray-900;
+    transition: color 0.2s ease;
+
+    &.select--small {
+      font: $body-b12;
+    }
+
+    &.select--normal {
+      font: $body-b14;
+    }
+
+    &.select--large {
+      font: $body-b16;
+    }
+  }
+
+  // ─── Wrapper ───────────────────────────────────────────
+  &__wrapper {
+    position: relative;
+    width: 100%;
+    outline: none;
+
+    &:focus-visible {
+      .select__selected {
+        border-color: $colors-primary-blue-500;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      }
+    }
+  }
+
+  // ─── Selected Area ─────────────────────────────────────
+  &__selected {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: $colors-white;
+    border: 1px solid $colors-gray-300;
+    border-radius: $border-radius-200;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    gap: 8px;
+
+    &:hover:not(&--disabled) {
+      border-color: $colors-gray-500;
+    }
+
+    // Size variations
+    &.select--small {
+      padding: 6px 10px;
+      font: $body-b12;
+      min-height: 32px;
+    }
+
+    &.select--normal {
+      padding: 8px 12px;
+      font: $body-b14;
+      min-height: 38px;
+    }
+
+    &.select--large {
+      padding: 10px 14px;
+      font: $body-b16;
+      min-height: 44px;
+    }
+
+    // State variations
+    &--open {
+      border-color: $colors-primary-blue-500;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+
+      .select__arrow-icon {
+        transform: rotate(180deg);
+      }
+    }
+
+    &--invalid {
+      border-color: $colors-sub-error-500;
+
+      &:hover {
+        border-color: $colors-sub-error-600;
+      }
+
+      &.select__selected--open {
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+      }
+    }
+
+    &--disabled {
+      background-color: $colors-gray-100;
+      border-color: $colors-gray-200;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+
+  // ─── Selected Text ─────────────────────────────────────
+  &__selected-text {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: $colors-gray-900;
+    user-select: none;
+
+    &--placeholder {
+      color: $colors-gray-500;
+    }
+  }
+
+  // ─── Arrow Icon ────────────────────────────────────────
+  &__arrow-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+
+  &__arrow-img {
+    width: 16px;
+    height: 16px;
+    opacity: 0.6;
+    color: $colors-gray-600;
+  }
+
+  // ─── Tooltip ───────────────────────────────────────────
+  &__tooltip {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 8px);
+    transform: translateY(-50%);
+    background-color: $colors-gray-900;
+    color: $colors-white;
+    padding: 6px 12px;
+    border-radius: $border-radius-200;
+    font: $body-b12;
+    white-space: nowrap;
+    z-index: 10000;
+    pointer-events: none;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: -4px;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      border-right: 4px solid $colors-gray-900;
+    }
+  }
+
+  // ─── Options Container ─────────────────────────────────
+  &__options-container {
+    position: relative;
+  }
+
+  // ─── 1Depth Options ────────────────────────────────────
+  &__options {
+    position: absolute;
+    top: 4px;
+    left: 0;
+    right: 0;
+    background-color: $colors-white;
+    border: 1px solid $colors-gray-300;
+    border-radius: $border-radius-300;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    max-height: 240px;
+    overflow-y: auto;
+    z-index: 1000;
+    list-style: none;
+    margin: 0;
+    padding: 4px;
+
+    &.select--small {
+      font: $body-b12;
+    }
+
+    &.select--normal {
+      font: $body-b14;
+    }
+
+    &.select--large {
+      font: $body-b16;
+    }
+
+    &--invalid {
+      border-color: $colors-sub-error-500;
+    }
+
+    // Custom scrollbar
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: $colors-gray-100;
+      border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: $colors-gray-300;
+      border-radius: 3px;
+
+      &:hover {
+        background: $colors-gray-500;
+      }
+    }
+  }
+
+  // ─── Option Item ───────────────────────────────────────
+  &__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: $border-radius-200;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    color: $colors-gray-800;
+    user-select: none;
+
+    &:hover,
+    &--focused {
+      background-color: $colors-gray-100;
+    }
+
+    &--selected {
+      background-color: $colors-primary-blue-100;
+      color: $colors-primary-blue-700;
+      font-weight: $font-weights-500;
+
+      &:hover,
+      &.select__option--focused {
+        background-color: $colors-primary-blue-200;
+      }
+    }
+
+    &--has-children {
+      &:hover,
+      &.select__option--focused {
+        background-color: $colors-gray-100;
+      }
+    }
+  }
+
+  &__option-label {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__option-arrow {
+    flex-shrink: 0;
+    margin-left: 8px;
+    opacity: 0.5;
+    color: $colors-gray-600;
+    transition: opacity 0.15s ease;
+
+    .select__option:hover &,
+    .select__option--focused & {
+      opacity: 1;
+    }
+  }
+
+  // ─── 2Depth Options ────────────────────────────────────
+  &__options-second-depth {
+    position: absolute;
+    left: calc(100% + 4px);
+    background-color: $colors-white;
+    border: 1px solid $colors-gray-300;
+    border-radius: $border-radius-300;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    max-height: 240px;
+    overflow-y: auto;
+    z-index: 1001;
+    list-style: none;
+    margin: 0;
+    padding: 4px;
+    min-width: 160px;
+
+    &.select--small {
+      font: $body-b12;
+    }
+
+    &.select--normal {
+      font: $body-b14;
+    }
+
+    &.select--large {
+      font: $body-b16;
+    }
+
+    // Custom scrollbar
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: $colors-gray-100;
+      border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: $colors-gray-300;
+      border-radius: 3px;
+
+      &:hover {
+        background: $colors-gray-500;
+      }
+    }
+  }
+
+  // ─── Child Option ──────────────────────────────────────
+  &__option-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: $border-radius-200;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    color: $colors-gray-800;
+    user-select: none;
+    gap: 8px;
+
+    &:hover,
+    &--focused {
+      background-color: $colors-gray-100;
+    }
+
+    &--selected {
+      background-color: $colors-primary-blue-100;
+      color: $colors-primary-blue-700;
+      font-weight: $font-weights-500;
+
+      &:hover,
+      &.select__option-child--focused {
+        background-color: $colors-primary-blue-200;
+      }
+    }
+  }
+
+  &__option-child-label {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

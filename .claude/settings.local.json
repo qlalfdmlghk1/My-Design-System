@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run build:*)",
+      "Bash(dir /s /b *.vue)",
+      "Bash(findstr:*)",
+      "Bash(cat:*)",
+      "Bash(npm run storybook:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

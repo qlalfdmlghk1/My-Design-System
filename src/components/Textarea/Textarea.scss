@@ -1,0 +1,97 @@
+.textarea-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: $spacing-sm;
+}
+
+.textarea__label {
+  font: $headline-h6;
+  color: $colors-gray-700;
+}
+
+.textarea {
+  padding: 10px 16px;
+  min-height: 100px;
+  border: 1px solid $colors-gray-400;
+  border-radius: $border-radius-300;
+  background: $colors-white;
+  font: $body-b14;
+  color: $colors-gray-900;
+  resize: vertical;
+  outline: none;
+
+  &::placeholder {
+    color: $colors-gray-600;
+  }
+
+  /* States */
+  &--disabled {
+    background: $colors-gray-100;
+    cursor: not-allowed;
+    resize: none;
+
+    &::placeholder {
+      color: $colors-gray-500;
+    }
+  }
+
+  &--error {
+    border-color: $colors-sub-error-400;
+    background: $colors-sub-error-100;
+
+    &::placeholder {
+      color: $colors-sub-error-500;
+    }
+
+    &:focus {
+      border-color: $colors-gray-500;
+      background: $colors-white;
+
+      &::placeholder {
+        color: $colors-gray-700;
+      }
+    }
+  }
+
+  &--focused {
+    border-color: $colors-gray-500;
+
+    &::placeholder {
+      color: $colors-gray-700;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+
+    &--right {
+      justify-content: flex-end;
+    }
+  }
+
+  &__description {
+    font: $body-b14;
+    color: $colors-gray-600;
+
+    &--error {
+      color: $colors-sub-error-500;
+    }
+  }
+
+  &__counter {
+    font: $body-b14;
+
+    &-current {
+      color: $colors-gray-700;
+    }
+
+    &-separator,
+    &-max {
+      color: $colors-gray-500;
+    }
+  }
+}

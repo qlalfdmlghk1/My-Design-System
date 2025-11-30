@@ -1,0 +1,205 @@
+.input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  width: 280px;
+}
+
+.input__label-container {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.input__label {
+  font: $body-b14;
+  color: $colors-gray-700;
+}
+
+.input__label--emphasis {
+  font: $body-b14;
+  color: $colors-sub-error-500;
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: 10px 16px;
+  width: 100%;
+  border: 1px solid $colors-gray-400;
+  border-radius: $border-radius-300;
+  background: $colors-white;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+/* Sizes */
+.input--sm {
+  height: 36px;
+}
+
+.input--md {
+  height: 44px;
+}
+
+.input--lg {
+  height: 50px;
+}
+
+.input--lg .input__label {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.input--lg .input__field,
+.input--lg .input__validation {
+  font-size: 16px;
+}
+
+/* States */
+.input--disabled {
+  background: $colors-gray-100;
+  cursor: not-allowed;
+
+  .input__field {
+    background: $colors-gray-100;
+    cursor: not-allowed;
+    pointer-events: none;
+    color: $colors-gray-400;
+
+    &::placeholder {
+      color: $colors-gray-400;
+    }
+  }
+}
+
+.input--error {
+  border-color: $colors-sub-error-300;
+  background: $colors-sub-error-100;
+
+  .input__field {
+    background: $colors-sub-error-100;
+    color: $colors-sub-error-500;
+
+    &::placeholder {
+      color: $colors-sub-error-500;
+    }
+  }
+
+  &:focus-within {
+    border-color: $colors-gray-500;
+    background: $colors-white;
+
+    .input__field {
+      background: $colors-white;
+      color: $colors-gray-800;
+
+      &::placeholder {
+        color: $colors-gray-600;
+      }
+    }
+  }
+}
+
+.input--focused {
+  border-color: $colors-gray-500;
+
+  .input__field::placeholder {
+    color: $colors-gray-600;
+  }
+}
+
+/* Field */
+.input__field {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: $body-b14;
+  color: $colors-gray-800;
+  min-width: 0;
+
+  &::placeholder {
+    color: $colors-gray-400;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Icons */
+.input__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: $colors-gray-400;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.input--md .input__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.input--lg .input__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.input--focused .input__icon {
+  color: $colors-gray-600;
+}
+
+.input--error .input__icon {
+  color: $colors-sub-error-500;
+}
+
+.input--disabled .input__icon {
+  color: $colors-gray-400;
+}
+
+/* Clear button */
+.input__clear-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: $colors-gray-500;
+  transition: color 0.2s;
+
+  &:hover {
+    color: $colors-gray-700;
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Footer */
+.input__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.input__validation {
+  font: $body-b14;
+  color: $colors-gray-500;
+
+  &--error {
+    color: $colors-sub-error-500;
+  }
+}
